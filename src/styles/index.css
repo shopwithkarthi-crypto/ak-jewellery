@@ -1,0 +1,544 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens. Mirrored for JavaScript (GSAP colour tweens) in
+   src/constants/theme.js. Change colours in both places.
+   ------------------------------------------------------------------ */
+@theme {
+  /* Kanchipuram silk maroon: the dark base, on the same red-brown hue as the logo.
+     "maroon" is the logo's own ink, used for the wordmark beside the mark. */
+  --color-burgundy: #6d0e1c;
+  --color-burgundy-deep: #4b0913;
+  --color-burgundy-ink: #23050a;
+  --color-maroon: #3a0509;
+  /* 22K gold. "champagne" is the gold used on dark grounds; gold-ink is the
+     gold that stays readable on light grounds (6.4:1 on ivory). */
+  --color-champagne: #d9a93b;
+  --color-champagne-soft: #f4e4b4;
+  --color-antique: #b07d1f;
+  --color-gold-ink: #7a5510;
+  --color-gold: #d6a63a;
+  --color-gold-light: #f6dc8a;
+  --color-gold-deep: #9c6f1a;
+  /* Sterling silver */
+  --color-silver: #c5cad1;
+  --color-silver-light: #eceef1;
+  --color-silver-deep: #6e747d;
+  /* Grounds and text */
+  --color-ivory: #fbfaf7;
+  --color-sand: #f6efdf;
+  --color-mist: #eff0f2;
+  --color-surface: #ffffff;
+  --color-charcoal: #1f1a1c;
+  --color-muted: #6c6763;
+  --color-line: #e3e0da;
+  --color-success: #2f6b4f;
+  --color-danger: #a3342c;
+
+  --font-display: "Bodoni Moda", "Noto Serif Tamil", "Didot", "Times New Roman", serif;
+  --font-sans: "Jost", "Anek Tamil", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-tamil: "Noto Serif Tamil", serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.2, 1);
+
+  --breakpoint-xs: 25rem;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    /* Height of the sticky header. The homepage hero slides underneath it. */
+    --header-h: 4.25rem;
+    /* Polished-metal gradients */
+    --gold-gradient: linear-gradient(105deg, #8f6213 0%, #c99330 16%, #f6dc8a 34%, #e0b24a 48%, #a8761c 64%, #e9c466 82%, #b8862b 100%);
+    /* Brighter blend for metallic type, which must stay legible on dark grounds */
+    --gold-text-gradient: linear-gradient(105deg, #c99330 0%, #f6dc8a 28%, #e2b44c 46%, #f8e3a0 64%, #d7a540 82%, #f1d27a 100%);
+    --silver-gradient: linear-gradient(105deg, #7b818a 0%, #c5cad1 20%, #f8f9fa 38%, #b6bcc4 56%, #8b9199 76%, #e2e5e9 100%);
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --header-h: 8.25rem;
+    }
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :lang(ta) body {
+    line-height: 1.8;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-gold-light);
+    color: var(--color-burgundy-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-antique);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  img {
+    color: transparent; /* hide alt text flash while loading */
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  /* Lenis smooth scroll (recommended CSS) */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  /* While Lenis is easing the page, embedded maps must not catch the wheel. */
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Typography scale: Bodoni Moda (display, optical sizes picked
+   automatically from the font size) with Jost (text and interface).
+   Display sizes are capped by viewport height as well as width so
+   headlines never outgrow short laptop screens.
+   Tamil runs smaller with a taller line height because its glyphs are
+   wider and carry vowel signs above and below the line.
+   ------------------------------------------------------------------ */
+@layer components {
+  .t-hero {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.625rem, min(5vw, 9.5svh), 5.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.375rem, min(4.6vw, 8.5svh), 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+  }
+  .t-heading {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.875rem, 3.1vw, 2.875rem);
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+  }
+  .t-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .t-subtitle {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .t-lead {
+    font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+    line-height: 1.7;
+  }
+  .t-label {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .t-caption {
+    font-family: var(--font-sans);
+    font-size: 0.78125rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  .t-numeral {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-feature-settings: "lnum" 1;
+  }
+  .t-wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  /* Phones and tablets: the hero has the full width, so the headline can scale with it. */
+  @media (max-width: 63.99rem) {
+    .t-hero {
+      font-size: clamp(2.625rem, min(7.2vw, 9.5svh), 4.5rem);
+    }
+  }
+
+  :lang(ta) .t-hero {
+    font-weight: 500;
+    font-size: clamp(1.875rem, min(3.4vw, 6.5svh), 3.75rem);
+    line-height: 1.32;
+    letter-spacing: 0;
+  }
+  @media (max-width: 63.99rem) {
+    :lang(ta) .t-hero {
+      font-size: clamp(1.75rem, min(5.2vw, 6.5svh), 3rem);
+    }
+  }
+  :lang(ta) .t-display {
+    font-weight: 500;
+    font-size: clamp(1.75rem, min(3.3vw, 6.2svh), 3.25rem);
+    line-height: 1.34;
+    letter-spacing: 0;
+  }
+  :lang(ta) .t-heading {
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    line-height: 1.38;
+    letter-spacing: 0;
+  }
+  :lang(ta) .t-title {
+    font-size: clamp(1.1875rem, 1.5vw, 1.4375rem);
+    line-height: 1.42;
+    letter-spacing: 0;
+  }
+  :lang(ta) .t-subtitle {
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+  :lang(ta) .t-lead {
+    font-size: clamp(1rem, 1.1vw, 1.0625rem);
+    line-height: 1.85;
+  }
+  :lang(ta) .t-label {
+    letter-spacing: 0;
+  }
+
+  /* Buttons: sentence case, firm weight. Gold buttons are polished metal:
+     the highlight slides across when the button is hovered or focused. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.6875rem 1.625rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color 0.35s var(--ease-luxe),
+      background-position 0.7s var(--ease-luxe),
+      color 0.35s var(--ease-luxe),
+      border-color 0.35s var(--ease-luxe),
+      box-shadow 0.35s var(--ease-luxe);
+  }
+  .btn-sm {
+    min-height: 2.625rem;
+    padding: 0.5rem 1.125rem;
+    font-size: 0.875rem;
+  }
+  .btn-primary {
+    background: var(--color-burgundy);
+    color: var(--color-ivory);
+  }
+  .btn-primary:hover {
+    background: var(--color-burgundy-deep);
+  }
+  .btn-outline {
+    border-color: color-mix(in oklab, var(--color-charcoal) 35%, transparent);
+    color: var(--color-charcoal);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-gold-deep);
+    color: var(--color-burgundy);
+  }
+  .btn-gold,
+  .btn-light {
+    background-image: var(--gold-gradient);
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    color: var(--color-burgundy-ink);
+    font-weight: 600;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 6px 18px -10px rgb(122 85 16 / 0.7);
+  }
+  .btn-gold:hover,
+  .btn-gold:focus-visible,
+  .btn-light:hover,
+  .btn-light:focus-visible {
+    background-position: 100% 50%;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      0 10px 26px -12px rgb(122 85 16 / 0.85);
+  }
+  .btn-outline-light {
+    border-color: color-mix(in oklab, var(--color-silver) 60%, transparent);
+    color: var(--color-ivory);
+  }
+  .btn-outline-light:hover {
+    border-color: var(--color-champagne);
+    color: var(--color-gold-light);
+  }
+  .btn-whatsapp {
+    background: #1f5c43;
+    color: #fff;
+  }
+  .btn-whatsapp:hover {
+    background: #174a35;
+  }
+
+  /* Text link with a hairline underline that draws in on hover. */
+  .link-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.45s var(--ease-luxe);
+  }
+  .link-line:hover,
+  .link-line:focus-visible,
+  .group:hover .link-line {
+    background-size: 100% 1px;
+  }
+  .link-line-static {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+  }
+
+  /* Form controls */
+  .field-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    margin-bottom: 0.375rem;
+  }
+  .field-input {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.625rem 0.875rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    color: var(--color-charcoal);
+    font-size: 0.9375rem;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .field-input::placeholder {
+    color: color-mix(in oklab, var(--color-muted) 80%, transparent);
+  }
+  .field-input:hover {
+    border-color: color-mix(in oklab, var(--color-charcoal) 30%, transparent);
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-antique);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-champagne) 30%, transparent);
+  }
+  .field-input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  .field-error {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--color-danger);
+  }
+  .field-hint {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+@utility container-luxe {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* The signature temple-doorway arch. A very large radius is clamped by the
+   browser to a true semicircle for any box taller than half its width. */
+@utility arch {
+  border-radius: 9999px 9999px 0 0;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+@utility arch-outline {
+  border-radius: 9999px 9999px 0 0;
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+}
+
+@utility section-b {
+  padding-bottom: clamp(4.5rem, 10vw, 9rem);
+}
+
+@utility section-t {
+  padding-top: clamp(4.5rem, 10vw, 9rem);
+}
+
+@utility hairline {
+  height: 1px;
+  background: var(--color-line);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility text-shadow-soft {
+  text-shadow: 0 1px 24px rgb(20 6 10 / 0.35);
+}
+
+/* Metallic type. Put it on the element that holds the text (not on a parent
+   of transformed children), and keep that element only as wide as its text. */
+@utility text-metal-gold {
+  background-image: var(--gold-text-gradient);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--color-champagne);
+  -webkit-text-fill-color: transparent;
+}
+@utility text-metal-silver {
+  background-image: var(--silver-gradient);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--color-silver);
+  -webkit-text-fill-color: transparent;
+}
+@utility bg-gold-metal {
+  background-image: var(--gold-gradient);
+}
+@utility bg-silver-metal {
+  background-image: var(--silver-gradient);
+}
+/* A one-pixel rule in polished gold. */
+@utility rule-gold {
+  height: 1px;
+  background-image: linear-gradient(90deg, transparent, #b8862b 18%, #f6dc8a 50%, #b8862b 82%, transparent);
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-sand) 85%, var(--color-line));
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+/* Elements revealed by GSAP start visible; JS hides them only when motion is allowed,
+   so content is never lost if scripts or animations are disabled. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+:lang(ta) .line-mask {
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}

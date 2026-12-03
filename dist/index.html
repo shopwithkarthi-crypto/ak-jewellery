@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#6D0E1C" />
+    <title>AK Jewellery | Fine jewellery from Tamil Nadu</title>
+    <meta
+      name="description"
+      content="Gold, diamond, temple and bridal jewellery inspired by the heritage of Tamil Nadu. BIS hallmarked gold, transparent pricing and personal showroom consultations."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AK Jewellery" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/brand/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400..600&family=Anek+Tamil:wght@400..600&family=Noto+Serif+Tamil:wght@400..600&display=swap"
+    />
+
+    <!-- Preload the homepage hero image (LCP) only when the homepage is requested.
+         The srcset and sizes must match HeroSection exactly so the browser reuses it. -->
+    <script>
+      (function () {
+        if (location.pathname !== '/') return;
+        var id = 'photo-1788889488698-136eda40797a';
+        var widths = [640, 960, 1280, 1600, 1920, 2400];
+        var set = widths
+          .map(function (w) {
+            return 'https://images.unsplash.com/' + id + '?auto=format&fit=max&w=' + w + '&q=72 ' + w + 'w';
+          })
+          .join(', ');
+        var l = document.createElement('link');
+        l.rel = 'preload';
+        l.as = 'image';
+        l.setAttribute('imagesrcset', set);
+        l.setAttribute('imagesizes', '(orientation: portrait) 150vh, 100vw');
+        l.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(l);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-C-JFcGG7.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-CkEe4vwK.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-5RjWBe3l.js">
+    <link rel="modulepreload" crossorigin href="/assets/image-CwtHWnwm.js">
+    <link rel="modulepreload" crossorigin href="/assets/whatsapp-DyqWbEy5.js">
+    <link rel="modulepreload" crossorigin href="/assets/i18n-CHOIez1p.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Xi10vplV.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding:2rem;font-family:Georgia,serif;background:#FBFAF7;color:#1F1A1C">
+        <h1>AK Jewellery</h1>
+        <p>Fine gold, diamond, temple and bridal jewellery from Tamil Nadu. Please enable JavaScript to browse our collections.</p>
+      </div>
+    </noscript>
+  </body>
+</html>
