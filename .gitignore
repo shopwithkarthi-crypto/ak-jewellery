@@ -1,0 +1,25 @@
+# Dependencies: installed by `npm install` on each machine (Vercel installs its own Linux builds)
+node_modules/
+
+# Build output: Vercel runs `npm run build` itself
+dist/
+dist-ssr/
+
+# Local-only settings. `.env` is committed on purpose: it holds only public VITE_ values
+# that end up in the site anyway. Anything private goes in `.env.local`, which stays here.
+*.local
+
+# Vercel CLI
+.vercel/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
